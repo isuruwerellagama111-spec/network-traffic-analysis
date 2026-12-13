@@ -14,6 +14,16 @@ The project examines packet structure, protocol behaviour, requests and response
 | TLS/HTTPS | Client Hello, Server Hello, negotiated TLS parameters and encrypted records | [TLS report](report/TLS-Investigation-Report.md) |
 | ICMP | Echo Requests, Echo Replies and connectivity testing | [ICMP report](report/ICMP-Investigation-Report.md) |
 
+## Evidence & Screenshots
+
+The repository includes Wireshark screenshots supporting the investigations.
+
+- [Browse all 50 numbered evidence screenshots](screenshots/network-traffic-analysis-evidence/screenshots/)
+- [Open the evidence package README](screenshots/network-traffic-analysis-evidence/README.md)
+- [Browse named DNS evidence](screenshots/)
+
+The numbered screenshots are retained in their original order. The separately named DNS screenshots make selected DNS queries and responses easier to identify.
+
 ## Tools and Environment
 
 - Wireshark
@@ -49,11 +59,12 @@ network-traffic-analysis/
 │   ├── TLS-Investigation-Report.md
 │   └── ICMP-Investigation-Report.md
 ├── screenshots/
-│   ├── DNS/
-│   ├── TCP/
-│   ├── HTTP/
-│   ├── TLS/
-│   └── ICMP/
+│   ├── ad-ldap-srv-query.png
+│   ├── ad-ldap-srv-response.png
+│   ├── dns-*.png
+│   └── network-traffic-analysis-evidence/
+│       ├── README.md
+│       └── screenshots/ (50 numbered evidence images)
 └── README.md
 ```
 
