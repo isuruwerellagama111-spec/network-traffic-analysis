@@ -2,8 +2,6 @@
 
 A hands-on cybersecurity project investigating network communication and common protocols using **Wireshark** on macOS.
 
-The project examines packet structure, protocol behaviour, requests and responses, connection establishment, and encrypted traffic.
-
 ## Protocol Investigations
 
 | Protocol | Focus | Detailed report |
@@ -16,18 +14,20 @@ The project examines packet structure, protocol behaviour, requests and response
 
 ## Evidence & Screenshots
 
-The repository includes Wireshark screenshots supporting the investigations.
+The 50 numbered Wireshark screenshots are organised by the protocol shown in each capture. Original image quality, numbering and timestamps are retained.
 
-- [Browse all 50 numbered evidence screenshots](screenshots/network-traffic-analysis-evidence/screenshots/)
-- [Open the evidence package README](screenshots/network-traffic-analysis-evidence/README.md)
-- [Browse named DNS evidence](screenshots/)
+- [TCP evidence (33 images)](screenshots/network-traffic-analysis-evidence/screenshots/TCP/)
+- [HTTP evidence (5 images)](screenshots/network-traffic-analysis-evidence/screenshots/HTTP/)
+- [TLS evidence (10 images)](screenshots/network-traffic-analysis-evidence/screenshots/TLS/)
+- [ICMP evidence (2 images)](screenshots/network-traffic-analysis-evidence/screenshots/ICMP/)
+- [DNS evidence](screenshots/) — named DNS query and response screenshots
+- [Evidence package README](screenshots/network-traffic-analysis-evidence/README.md)
 
-The numbered screenshots are retained in their original order. The separately named DNS screenshots make selected DNS queries and responses easier to identify.
+The numbered batch contains TCP, HTTP, TLS and ICMP evidence. DNS evidence is maintained separately as named screenshots.
 
 ## Tools and Environment
 
-- Wireshark
-- macOS
+- Wireshark on macOS
 - Terminal utilities: `curl` and `ping`
 - Publicly available, pre-recorded DNS sample capture (`dns.cap`)
 
@@ -52,20 +52,16 @@ A test using `ping -c 5 8.8.8.8` reported 5 packets transmitted, 5 received and 
 
 ```text
 network-traffic-analysis/
-├── report/
-│   ├── DNS-Investigation-Report.md
-│   ├── TCP-Investigation-Report.md
-│   ├── HTTP-Investigation-Report.md
-│   ├── TLS-Investigation-Report.md
-│   └── ICMP-Investigation-Report.md
-├── screenshots/
-│   ├── ad-ldap-srv-query.png
-│   ├── ad-ldap-srv-response.png
-│   ├── dns-*.png
-│   └── network-traffic-analysis-evidence/
-│       ├── README.md
-│       └── screenshots/ (50 numbered evidence images)
-└── README.md
+├── report/ (five protocol investigation reports)
+└── screenshots/
+    ├── dns-*.png and ad-ldap-srv-*.png
+    └── network-traffic-analysis-evidence/
+        ├── README.md
+        └── screenshots/
+            ├── TCP/  (33)
+            ├── HTTP/ (5)
+            ├── TLS/  (10)
+            └── ICMP/ (2)
 ```
 
 ## Skills Demonstrated
