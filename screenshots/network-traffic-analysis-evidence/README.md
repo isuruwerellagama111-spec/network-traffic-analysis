@@ -10,6 +10,3 @@ The images are preserved at their original resolution and arranged chronological
 
 The remaining screenshots cover the other protocol investigations performed during the session (DNS, HTTP, TLS and ICMP). Use the timestamps and the packet details visible in each image when linking individual images from the main project README.
 
-## Suggested upload
-
-Upload the entire `screenshots` folder into the root of the GitHub repository. Keep the folder name exactly `screenshots` so relative Markdown image links work.
