@@ -1,120 +1,76 @@
 # Project 01 – Network Traffic Analysis
 
-A hands-on cybersecurity project investigating network traffic and common protocols using **Wireshark** on macOS.
+A hands-on cybersecurity project investigating network communication and common protocols using **Wireshark** on macOS.
 
-The project focuses on understanding how devices communicate across a network by inspecting packet structure, protocol behaviour, requests and responses, and encrypted traffic.
+The project examines packet structure, protocol behaviour, requests and responses, connection establishment, and encrypted traffic.
 
-## Project Scope
+## Protocol Investigations
 
-The investigations cover:
-
-- **DNS** – queries, responses, record types and unsuccessful name lookups.
-- **TCP** – inspection of TCP traffic and connection behaviour.
-- **HTTP** – request and response analysis, including visible headers and response content.
-- **TLS/HTTPS** – examination of the TLS handshake and encrypted records.
-- **ICMP** – Echo Request and Echo Reply traffic using `ping`.
+| Protocol | Focus | Detailed report |
+|---|---|---|
+| DNS | Queries, responses, record types and NXDOMAIN | [DNS report](report/DNS-Investigation-Report.md) |
+| TCP | Three-way handshake, TCP header fields, data transfer and stream inspection | [TCP report](report/TCP-Investigation-Report.md) |
+| HTTP | GET request, HTTP response, headers and visible response body | [HTTP report](report/HTTP-Investigation-Report.md) |
+| TLS/HTTPS | Client Hello, Server Hello, negotiated TLS parameters and encrypted records | [TLS report](report/TLS-Investigation-Report.md) |
+| ICMP | Echo Requests, Echo Replies and connectivity testing | [ICMP report](report/ICMP-Investigation-Report.md) |
 
 ## Tools and Environment
 
 - Wireshark
 - macOS
-- Terminal utilities, including `curl` and `ping`
+- Terminal utilities: `curl` and `ping`
 - Publicly available, pre-recorded DNS sample capture (`dns.cap`)
 
-## Protocol Investigations
+## Selected Findings
 
-### 1. DNS
+### DNS
+A 38-packet sample capture was analysed. The investigation covered A, AAAA, MX, TXT, CNAME, PTR, NS and SRV records, including unsuccessful lookups returning NXDOMAIN.
 
-A 38-packet sample capture named `dns.cap` was analysed to investigate DNS queries, responses and record types.
+### TCP
+A complete TCP three-way handshake was identified in frames 854, 857 and 858 for the connection between `192.168.1.3:61230` and `15.252.30.218:443`. The same TCP stream contained TLS handshake and encrypted-record traffic. No FIN or RST termination packet was visible in the captured portion.
 
-The investigation covered A, AAAA, MX, TXT, CNAME, PTR, NS and SRV records, as well as unsuccessful lookups returning NXDOMAIN.
+### HTTP
+A request generated with `curl -v http://neverssl.com` received `HTTP/1.1 200 OK`. The investigation recorded the GET request, response headers and reassembled HTML response.
 
-Examples documented in the detailed DNS report include:
-- An A-record response for `www.netbsd.org` returning `204.152.190.12`.
-- An AAAA-record response for `www.netbsd.org`.
-- An MX query for `google.com`.
-- A PTR lookup resolving `1.0.0.127.in-addr.arpa` to `localhost`.
-- NXDOMAIN responses for unsuccessful name lookups.
+### TLS/HTTPS
+The observed TLS handshake included SNI `api.whatsapp.net`. The server selected TLS 1.3 with cipher suite `TLS_CHACHA20_POLY1305_SHA256` and key share `X25519MLKEM768`. Subsequent records were encrypted; their protected application contents were not claimed as readable.
 
-**Detailed report:** [DNS Investigation Report](report/DNS-Investigation-Report.md)
-
-### 2. TCP
-
-TCP traffic was inspected in Wireshark as part of the protocol analysis. This investigation forms part of the project's work on transport-layer communication and connection behaviour.
-
-### 3. HTTP
-
-An HTTP request was generated using:
-
-```bash
-curl -v http://neverssl.com
-```
-
-The request received an `HTTP/1.1 200 OK` response.
-
-Recorded observations:
-- The client sent a `GET /` request to `neverssl.com`.
-- The request used destination port `80`.
-- The response included HTTP headers such as `Server`, `Content-Type` and `Content-Length`.
-- The response body could be inspected in Wireshark.
-
-This demonstrates that ordinary HTTP traffic is not encrypted: request details, headers and response content can be visible to someone able to capture the traffic.
-
-### 4. TLS/HTTPS
-
-A TLS handshake was examined in Wireshark.
-
-Recorded observations:
-- The Client Hello included the Server Name Indication (SNI) `api.whatsapp.net`.
-- The client offered TLS 1.3 and TLS 1.2.
-- The Server Hello selected TLS 1.3.
-- The negotiated cipher suite was `TLS_CHACHA20_POLY1305_SHA256`.
-- The selected key share was `X25519MLKEM768`.
-- Subsequent TLS records were observed as encrypted records in the capture.
-
-TLS protects data in transit by encrypting the communication after the handshake establishes the session. Without the relevant session secrets, the encrypted contents cannot simply be read from the packet capture.
-
-### 5. ICMP
-
-ICMP traffic was examined using:
-
-```bash
-ping -c 5 8.8.8.8
-```
-
-The command reported:
-- 5 packets transmitted
-- 5 packets received
-- 0% packet loss
-- Average round-trip time: approximately 44.737 ms
-
-Wireshark showed ICMP Echo Requests travelling from the local host to `8.8.8.8` and Echo Replies returning. ICMP Echo Request uses Type 8 and Echo Reply uses Type 0. ICMP does not use TCP or UDP port numbers.
-
-## Skills Demonstrated
-
-- Network traffic analysis with Wireshark
-- Protocol identification and packet inspection
-- DNS query and response interpretation
-- TCP traffic inspection
-- HTTP request and response analysis
-- TLS handshake and encrypted traffic inspection
-- ICMP connectivity testing
-- Technical documentation and evidence-based analysis
+### ICMP
+A test using `ping -c 5 8.8.8.8` reported 5 packets transmitted, 5 received and 0% packet loss. The average round-trip time was approximately 44.737 ms.
 
 ## Repository Structure
 
 ```text
 network-traffic-analysis/
 ├── report/
-│   └── DNS-Investigation-Report.md
+│   ├── DNS-Investigation-Report.md
+│   ├── TCP-Investigation-Report.md
+│   ├── HTTP-Investigation-Report.md
+│   ├── TLS-Investigation-Report.md
+│   └── ICMP-Investigation-Report.md
 ├── screenshots/
-│   └── Investigation evidence
+│   ├── DNS/
+│   ├── TCP/
+│   ├── HTTP/
+│   ├── TLS/
+│   └── ICMP/
 └── README.md
 ```
 
+## Skills Demonstrated
+
+- Wireshark packet capture and display filtering
+- Protocol identification and packet inspection
+- DNS query and response interpretation
+- TCP connection establishment and header analysis
+- HTTP request and response analysis
+- TLS handshake and encrypted traffic inspection
+- ICMP connectivity testing
+- Technical reporting and evidence-based analysis
+
 ## Ethical Scope
 
-The DNS investigation used a publicly available, pre-recorded sample capture. HTTP, TLS and ICMP observations were made for educational protocol analysis. This project does not involve unauthorised network access, interception or monitoring.
+The DNS investigation used a publicly available, pre-recorded sample capture. Other tests were performed for educational protocol analysis. The project does not involve unauthorised network access, interception or monitoring.
 
 ---
 
